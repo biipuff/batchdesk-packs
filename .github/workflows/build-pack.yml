@@ -1,0 +1,39 @@
+name: build-risk-pack
+
+# 词表一变，自动重建词库包和清单；客户端下次检查时就能拿到新词库。
+# 不需要人工发版，也不需要任何大模型/API Key。
+on:
+  push:
+    paths:
+      - "seeds/**"
+      - "tools/**"
+      - ".github/workflows/build-pack.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild pack + manifest
+        run: python tools/build_pack.py
+
+      - name: Commit changes (if any)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packs
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: rebuild risk pack"
+            git push
+          fi
