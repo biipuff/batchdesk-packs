@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "generated": "2026-12-27T09:12:34+08:00",
+  "packs": {
+    "risk": {
+      "version": "2026-12-27",
+      "url": "packs/risk-pack.json",
+      "sha256": "87ce648b8e3183d985719d092e6f60182ef447923c57d706a95ec18c5f2c1666",
+      "size": 4994,
+      "words": 225,
+      "notes": "词库扩展包 2026-12-27 · 共 225 词 · 由 seeds/risk_words.tsv 自动生成"
+    }
+  }
+}
